@@ -25,6 +25,7 @@ ROOT_FILES = (
     "waitlist.py",
     "requirements.txt",
     "README.md",
+    "__init__.py",
 )
 TREE_FILES = (
     "templates/lab_selection/index.html",
@@ -105,6 +106,8 @@ def build(version: str, root: Path) -> tuple[Path, Path]:
             target = package / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
+
+        shutil.copytree(root / "ui", package / "ui")
 
         manifest_path = package / "plugin.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

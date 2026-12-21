@@ -1,10 +1,10 @@
 {
   "id": "lab_selection",
   "name": "实验课选课",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "api_version": 1,
-  "app_requires": ">=0.1,<0.3",
-  "description": "FuckClassroom 实验课选课插件，支持实验课程查询、整组选课、时间段选课与本地自动候补。",
+  "app_requires": ">=0.3.0.dev0",
+  "description": "查询实验课程、选择实验时段并管理候补。",
   "requires": [
     "core_ui",
     "course_selection"
@@ -14,5 +14,36 @@
   "entry": "plugin.py",
   "route_prefix": null,
   "rpc_api_version": null,
-  "rpc_permissions": []
+  "rpc_permissions": [],
+  "order": 21,
+  "ui_modes": [
+    "desktop",
+    "web"
+  ],
+  "ui": {
+    "api_version": 1,
+    "micro_slots": [
+      {
+        "icon": "activity",
+        "id": "lab-status",
+        "label": "查看实验课选课状态",
+        "rpc_method": "lab_selection.status",
+        "slot": "lab_selection.actions"
+      }
+    ],
+    "nav_items": [
+      {
+        "icon": "flask-conical",
+        "id": "lab-selection",
+        "label": "实验课选课",
+        "route": "/lab-selection"
+      }
+    ],
+    "page": {
+      "entry": "ui/index.html",
+      "keep_alive": false,
+      "media_capabilities": []
+    },
+    "settings_sections": []
+  }
 }

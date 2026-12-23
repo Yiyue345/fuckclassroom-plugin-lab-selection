@@ -39,6 +39,7 @@ async def shutdown(context):
 
 def build_plugin():
     return PluginSpec(
+        requires=("core_ui", "course_selection"),
         id="lab_selection", name="实验课选课", order=21,
         service_factory=setup_services, route_factory=build_routes,
         clear_session=clear_session, settings_saved=settings_saved, startup=startup, shutdown=shutdown,

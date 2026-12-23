@@ -15,10 +15,10 @@ FuckClassroom 的独立实验课选课插件。插件 ID 为 `lab_selection`。
 
 ## 兼容性
 
-- FuckClassroom: `>=0.1,<0.3`
+- FuckClassroom: `>=0.3.0.dev0`
 - Plugin API: `1`
 - Python dependency: `playwright>=1.45`
-- Required host plugin: `core_ui`
+- Required plugins: `core_ui`, `course_selection`
 
 ## 安装
 
